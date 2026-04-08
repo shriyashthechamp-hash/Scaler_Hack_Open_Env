@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4B5563;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-dark-panel/80 backdrop-blur-md border border-gray-800 shadow-glass rounded-lg;
+  }
+  
+  .glow-red {
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+  .glow-yellow {
+    text-shadow: 0 0 10px rgba(234, 179, 8, 0.5);
+  }
+  .glow-blue {
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+  
+  .blinking-cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    @apply text-accent-cyan ml-1;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
